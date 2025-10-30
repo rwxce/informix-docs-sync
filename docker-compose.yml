@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: informix-sync-postgres
+    env_file:
+      - envs/.env_docker
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  sync-service:
+    build: .
+    container_name: informix-sync-service
+    depends_on:
+      - postgres
+    env_file:
+      - envs/.env_docker
+    volumes:
+      - ./envs:/app/envs
+    restart: "no"
+
+volumes:
+  postgres_data:
+    name: informix-sync-postgres-data
