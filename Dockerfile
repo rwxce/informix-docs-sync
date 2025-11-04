@@ -19,6 +19,8 @@ CMD ["sh", "-c", "\
       echo \"--- Loading $f ---\"; \
       export $(grep -v '^#' $f | xargs); \
       echo \"Syncing DB: ${DB_NAME}\"; \
-      java -cp /app/app.jar:/app/lib/* rwxce.informixsync.Main; \
+      java -cp /app/app.jar:/app/lib/* rmb.informixsync.Main; \
     fi; \
-  done"]
+  done; \
+  echo '=== All DBs synced, triggering webhook ==='; \
+  java -cp /app/app.jar:/app/lib/* rmb.informixsync.utils.WebhookUtils" ]

@@ -19,7 +19,14 @@ services:
     volumes:
       - ./envs:/app/envs
     restart: "no"
+    networks:
+      - default
+      - docs-shared-net
 
 volumes:
   postgres_data:
     name: informix-sync-postgres-data
+
+networks:
+  docs-shared-net:
+    external: true
