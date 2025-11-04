@@ -73,7 +73,7 @@ public class ExtractService {
 
         // Query for all tables and columns owned by each user
         String tableQuery = """
-            SELECT t.owner, t.tabname, c.colname, c.coltype
+            SELECT t.owner, t.tabname, c.colname, c.coltype, c.collength
             FROM systables t
             JOIN syscolumns c ON t.tabid = c.tabid
             WHERE t.tabtype = 'T'
@@ -89,7 +89,10 @@ public class ExtractService {
                     while (rs.next()) {
                         String tabname = rs.getString("tabname").trim();
                         String colname = rs.getString("colname").trim();
-                        String coltype = String.valueOf(rs.getInt("coltype"));
+                        String coltype = resolveInformixType(
+                                rs.getInt("coltype"),
+                                rs.getInt("collength")
+                        );
                         String fullName = owner + "." + tabname;
 
                         // Create or update the TableInfo object for each table
@@ -106,5 +109,47 @@ public class ExtractService {
                 tables.size(), owners.size(), System.getenv("DB_NAME")
         );
         return tables;
+    }
+
+    /**
+     * Converts Informix internal numeric coltype and length into human-readable SQL types.
+     *
+     * @param coltype Informix internal column type code.
+     * @param collength Column length in bytes.
+     * @return A string representing the SQL data type (e.g., VARCHAR(50)).
+     */
+    private String resolveInformixType(int coltype, int collength) {
+        int baseType = coltype % 256; // remove nullable flag
+        String typeName;
+        String size = "";
+
+        switch (baseType) {
+            case 0 -> typeName = "CHAR";
+            case 1 -> typeName = "SMALLINT";
+            case 2 -> typeName = "INTEGER";
+            case 3 -> typeName = "FLOAT";
+            case 4 -> typeName = "SMALLFLOAT";
+            case 5 -> typeName = "DECIMAL";
+            case 6 -> typeName = "SERIAL";
+            case 7 -> typeName = "DATE";
+            case 8 -> typeName = "MONEY";
+            case 10 -> typeName = "DATETIME";
+            case 11 -> typeName = "BYTE";
+            case 12 -> typeName = "TEXT";
+            case 13 -> typeName = "VARCHAR";
+            case 14 -> typeName = "INTERVAL";
+            case 15 -> typeName = "NCHAR";
+            case 16 -> typeName = "NVARCHAR";
+            case 17 -> typeName = "INT8";
+            case 18 -> typeName = "SERIAL8";
+            case 40 -> typeName = "LVARCHAR";
+            default -> typeName = "UNKNOWN(" + coltype + ")";
+        }
+        
+        if (baseType == 0 || baseType == 13 || baseType == 15 || baseType == 16 || baseType == 40) {
+            size = "(" + collength + ")";
+        }
+
+        return typeName + size;
     }
 }
