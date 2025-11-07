@@ -2,6 +2,7 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: informix-sync-postgres
+    restart: always
     env_file:
       - envs/.env_docker
     volumes:
