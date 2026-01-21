@@ -19,6 +19,7 @@ services:
       - envs/.env_docker
     volumes:
       - ./envs:/app/envs
+      - ../informix-docs-ai:/ai
     restart: "no"
     networks:
       - default

@@ -68,7 +68,7 @@ It provides a unified, containerized workflow for schema synchronization, enabli
 
 3. **Add database drivers**
 
-   You must manually include the JDBC connectors for **Informix** and **PostgreSQL** inside the `lib/` directory at the project root.
+   You must manually include the JDBC connectors for **Informix**, **PostgreSQL** and **Gson** inside the `lib/` directory at the project root.
 
    Download them from the official Maven repositories:
 
@@ -78,7 +78,10 @@ It provides a unified, containerized workflow for schema synchronization, enabli
    * Informix driver:
      🔗 [https://repo1.maven.org/maven2/com/ibm/informix/jdbc/](https://repo1.maven.org/maven2/com/ibm/informix/jdbc/)
 
-   Place both `.jar` files in:
+   * Gson driver:
+     🔗 [https://repo1.maven.org/maven2/com/google/code/gson/gson/](https://repo1.maven.org/maven2/com/google/code/gson/gson/)
+     
+   Place all required `.jar` files in:
 
    ```
    ./lib/

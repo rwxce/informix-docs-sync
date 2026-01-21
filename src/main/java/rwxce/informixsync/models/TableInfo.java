@@ -19,8 +19,9 @@ public class TableInfo {
      *
      * @param name     the fully qualified table name, typically in the format {@code owner.table_name}.
      * @param columns  the list of {@link ColumnInfo} objects representing the table's columns.
+     * @param isView   indicates whether this table is a view.
      */
-    public TableInfo(String name, List<ColumnInfo> columns) {
+    public TableInfo(String name, List<ColumnInfo> columns, boolean isView) {
         this.name = name;
         this.columns = columns;
     }

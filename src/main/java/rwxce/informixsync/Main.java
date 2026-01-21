@@ -26,6 +26,11 @@ public class Main {
             // Get the database name from environment variables
             String dbName = System.getenv("DB_NAME");
 
+            // Generate JSON records for all tables in the Informix database to aid AI processing (other project)
+            String outputDir = "/ai/src/res/json/records";
+            RecordExportService exporter = new RecordExportService(db, outputDir, dbName);
+            exporter.exportAllTables();
+
             // Extract tables and columns from the Informix database
             var informixData = extract.getTablesAndColumns();
 
