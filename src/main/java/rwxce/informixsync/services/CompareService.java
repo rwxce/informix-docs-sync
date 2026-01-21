@@ -143,10 +143,8 @@ public class CompareService {
         // 8) Detect new tables (present in Informix, missing in PostgreSQL)
         for (String table : currentTables) {
             if (!existingTables.contains(table)) {
-                // 8.1 Mark new table
-                changes.add(new ColumnInfo(table, "", "NEW_TABLE"));
 
-                // 8.2 Add all columns for that new table
+                // Add all columns for that new table
                 TableInfo t = informixTableMap.get(table);
                 if (t != null) {
                     for (ColumnInfo c : t.getColumns()) {
