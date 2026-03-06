@@ -1,6 +1,6 @@
-# Informix Docs Sync
+# Informix DB Mirror
 
-**Informix Docs Sync** is a **Docker-based Java project** designed to automatically **mirror and synchronize Informix database schemas** into **PostgreSQL**.
+**Informix DB Mirror** is a **Docker-based Java project** designed to automatically **mirror and synchronize Informix database schemas** into **PostgreSQL**.
 It provides a unified, containerized workflow for schema synchronization, enabling reliable data model replication and serving as the backbone for **automatic documentation**, **data analysis**, and **metadata enrichment**.
 
 ---
