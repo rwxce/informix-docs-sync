@@ -133,10 +133,3 @@ It provides a unified, containerized workflow for schema synchronization, enabli
 
 This project is licensed under the **MIT License**.
 See the [LICENSE](LICENSE) file for more details.
-
----
-
-## 📬 Contact
-
-For questions or suggestions, contact:
-**[148581386+rwxce@users.noreply.github.com](mailto:148581386+rwxce@users.noreply.github.com)**
